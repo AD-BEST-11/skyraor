@@ -14,7 +14,7 @@ import { copyToClipboard, downloadBlob, formatBytes } from '../../utils/format';
 
 const SAMPLE_JSON = JSON.stringify(
   {
-    site: 'SnapKit',
+    site: 'Skyraor',
     private: true,
     pricing: { free: 0, proMonthly: 5, currency: 'USD' },
     tools: ['image-compressor', 'pdf-tools', 'qr-generator', 'json-formatter'],

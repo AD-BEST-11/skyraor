@@ -1,6 +1,6 @@
-# Deploying & Earning Money with SnapKit
+# Deploying & Earning Money with Skyraor
 
-SnapKit is built as a **100% frontend-only** utility suite. That means:
+Skyraor is built as a **100% frontend-only** utility suite. That means:
 - **\$0 hosting cost** on Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
 - **Zero server load or storage bills**, even if 100,000 people compress images or merge PDFs.
 - **Built-in monetization** via non-intrusive display ads + an optional ad-free **Pro** tier.
@@ -19,7 +19,7 @@ Then deploy the `dist/` folder using any free static host:
 - **Vercel** (`npx vercel --prod`)
 - **Netlify** (drag & drop `dist/` folder or connect a GitHub repo)
 
-Connect a custom domain (e.g. `snapkit.tools`) — required before applying for Google AdSense.
+Connect a custom domain (e.g. `skyraor.tools`) — required before applying for Google AdSense.
 After connecting your domain, update `domain` and `contactEmail` inside [`src/config/site.js`](src/config/site.js) as well as the domain URL inside `public/robots.txt` and `public/sitemap.xml`.
 
 ---

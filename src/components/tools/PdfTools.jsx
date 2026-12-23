@@ -102,7 +102,7 @@ export default function PdfTools({ onNotify }) {
         copied.forEach((p) => merged.addPage(p));
       }
       const outBytes = await merged.save();
-      downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'snapkit-merged.pdf');
+      downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'skyraor-merged.pdf');
       onNotify(`Merged ${pdfFiles.length} PDFs (${merged.getPageCount()} pages total).`);
     } catch {
       setError('Failed to merge PDFs. Please verify all files are unlocked.');
@@ -218,7 +218,7 @@ export default function PdfTools({ onNotify }) {
       }
 
       const outBytes = await pdf.save();
-      downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'snapkit-images.pdf');
+      downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'skyraor-images.pdf');
       onNotify(`Created PDF with ${imgFiles.length} page${imgFiles.length > 1 ? 's' : ''}.`);
     } catch {
       setError('Failed to embed one or more images into the PDF.');

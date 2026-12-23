@@ -5,7 +5,7 @@ import { downloadBlob, downloadDataUrl } from '../../utils/format';
 
 export default function QrGenerator({ onNotify }) {
   const [kind, setKind] = useState('url');
-  const [text, setText] = useState('https://snapkit.example.com');
+  const [text, setText] = useState('https://skyraor.example.com');
   const [wifiSsid, setWifiSsid] = useState('');
   const [wifiPass, setWifiPass] = useState('');
   const [wifiEnc, setWifiEnc] = useState('WPA');
@@ -23,7 +23,7 @@ export default function QrGenerator({ onNotify }) {
   const canvasRef = useRef(null);
 
   const payload = useMemo(() => {
-    if (kind === 'url') return text.trim() || 'https://snapkit.example.com';
+    if (kind === 'url') return text.trim() || 'https://skyraor.example.com';
     if (kind === 'wifi') {
       const ssid = wifiSsid.trim();
       if (!ssid) return 'WIFI:T:WPA;S:MyNetwork;P:password;;';
@@ -58,7 +58,7 @@ export default function QrGenerator({ onNotify }) {
       errorCorrectionLevel: ecc,
       color: { dark: fgColor, light: bgColor },
     });
-    downloadDataUrl(dataUrl, 'snapkit-qr-code.png');
+    downloadDataUrl(dataUrl, 'skyraor-qr-code.png');
     onNotify('Downloaded high-resolution PNG QR code.');
   };
 
@@ -69,7 +69,7 @@ export default function QrGenerator({ onNotify }) {
       errorCorrectionLevel: ecc,
       color: { dark: fgColor, light: bgColor },
     });
-    downloadBlob(new Blob([svgString], { type: 'image/svg+xml' }), 'snapkit-qr-code.svg');
+    downloadBlob(new Blob([svgString], { type: 'image/svg+xml' }), 'skyraor-qr-code.svg');
     onNotify('Downloaded print-ready SVG QR code.');
   };
 

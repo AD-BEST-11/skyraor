@@ -64,7 +64,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('snapkit-theme') || 'light';
+      return localStorage.getItem('skyraor-theme') || 'light';
     } catch {
       return 'light';
     }
@@ -72,7 +72,7 @@ export default function App() {
   // Always defaults to USD ($) on first visit
   const [currency, setCurrency] = useState(() => {
     try {
-      const saved = localStorage.getItem('snapkit-currency');
+      const saved = localStorage.getItem('skyraor-currency');
       return saved && CURRENCIES[saved] ? saved : DEFAULT_CURRENCY;
     } catch {
       return DEFAULT_CURRENCY;
@@ -80,7 +80,7 @@ export default function App() {
   });
   const [isPro, setIsPro] = useState(() => {
     try {
-      return localStorage.getItem('snapkit-pro-preview') === 'true';
+      return localStorage.getItem('skyraor-pro-preview') === 'true';
     } catch {
       return false;
     }
@@ -94,7 +94,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('snapkit-theme', theme);
+      localStorage.setItem('skyraor-theme', theme);
     } catch {
       // ignore storage failure
     }
@@ -104,7 +104,7 @@ export default function App() {
     if (!CURRENCIES[nextCode]) return;
     setCurrency(nextCode);
     try {
-      localStorage.setItem('snapkit-currency', nextCode);
+      localStorage.setItem('skyraor-currency', nextCode);
     } catch {
       // ignore storage failure
     }
@@ -114,7 +114,7 @@ export default function App() {
   const togglePro = useCallback((nextVal) => {
     setIsPro(nextVal);
     try {
-      localStorage.setItem('snapkit-pro-preview', String(nextVal));
+      localStorage.setItem('skyraor-pro-preview', String(nextVal));
     } catch {
       // ignore storage failure
     }

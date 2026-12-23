@@ -281,7 +281,7 @@ export default function ImageCompressor({ isPro, onUpgradeClick, onNotify }) {
       zip.file(`${idx + 1}-${it.outName}`, it.blob);
     });
     const content = await zip.generateAsync({ type: 'blob' });
-    downloadBlob(content, 'snapkit-compressed-images.zip');
+    downloadBlob(content, 'skyraor-compressed-images.zip');
     onNotify('Downloaded ZIP archive.');
   };
 

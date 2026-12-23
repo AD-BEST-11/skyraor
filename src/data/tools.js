@@ -15,7 +15,7 @@ export const TOOLS = [
     tagline: 'Shrink JPG, PNG & WebP — including exact 20KB / 50KB targets.',
     description:
       'Compress by quality or hit exact KB sizes (20KB signature, 50KB passport photo, 100KB forms) locally with live comparison and ZIP download.',
-    metaTitle: 'Free Image Compressor & Resizer — SnapKit',
+    metaTitle: 'Free Image Compressor & Resizer — Skyraor',
     metaDescription:
       'Compress and resize JPG, PNG, and WebP images right in your browser with zero uploads. Instant quality preview and batch ZIP export.',
     accent: '#0f766e',
@@ -48,7 +48,7 @@ export const TOOLS = [
     tagline: 'Combine PDFs, extract pages, or turn images into PDF.',
     description:
       'Reorder and merge multiple PDF files, pull out specific page ranges, or convert photos into a clean printable PDF.',
-    metaTitle: 'Free PDF Merger, Splitter & Image to PDF — SnapKit',
+    metaTitle: 'Free PDF Merger, Splitter & Image to PDF — Skyraor',
     metaDescription:
       'Merge PDFs, split or extract specific pages, and convert JPG/PNG images to PDF privately in your browser. No file uploads.',
     accent: '#b45309',
@@ -81,7 +81,7 @@ export const TOOLS = [
     tagline: 'Create custom PNG & vector SVG codes for any link or Wi-Fi.',
     description:
       'Generate crisp QR codes for URLs, Wi-Fi networks, email, or WhatsApp with custom colors, error correction, and print-ready SVG export.',
-    metaTitle: 'Free QR Code Generator (PNG & SVG) — SnapKit',
+    metaTitle: 'Free QR Code Generator (PNG & SVG) — Skyraor',
     metaDescription:
       'Create custom QR codes for links, Wi-Fi, email, and WhatsApp. Customize colors and download high-res PNG or vector SVG files.',
     accent: '#1d4ed8',
@@ -114,7 +114,7 @@ export const TOOLS = [
     tagline: 'Format, validate, minify, sort keys & escape JSON.',
     description:
       'Paste raw JSON to pretty-print it cleanly, pinpoint syntax errors immediately, sort keys alphabetically, or minify for production.',
-    metaTitle: 'Free JSON Formatter & Validator — SnapKit',
+    metaTitle: 'Free JSON Formatter & Validator — Skyraor',
     metaDescription:
       'Beautify, validate, minify, sort keys, and escape JSON strings instantly in your browser with clear error detection.',
     accent: '#0369a1',
@@ -143,7 +143,7 @@ export const TOOLS = [
     tagline: 'Live counters, case converters, line sorting & cleanup.',
     description:
       'Count words, characters, sentences, and reading time while transforming case, removing duplicate lines, slugifying URLs, and cleaning whitespace.',
-    metaTitle: 'Free Word Counter & Text Case Converter — SnapKit',
+    metaTitle: 'Free Word Counter & Text Case Converter — Skyraor',
     metaDescription:
       'Count words, characters, and reading time. Convert to Title Case, camelCase, snake_case, slugs, remove duplicate lines, and clean whitespace.',
     accent: '#4d7c0f',
@@ -172,7 +172,7 @@ export const TOOLS = [
     tagline: 'Cryptographically secure passwords and bulk UUID v4 generator.',
     description:
       'Generate strong random passwords with entropy estimates or create batches of RFC-compliant UUID v4 identifiers locally.',
-    metaTitle: 'Secure Password & Bulk UUID Generator — SnapKit',
+    metaTitle: 'Secure Password & Bulk UUID Generator — Skyraor',
     metaDescription:
       'Generate strong cryptographic passwords with entropy strength scores and bulk UUID v4 identifiers privately in your browser.',
     accent: '#334155',
@@ -201,7 +201,7 @@ export const TOOLS = [
     tagline: 'HEX/RGB/HSL converter with WCAG AA & AAA contrast checks.',
     description:
       'Convert color formats quickly and test foreground/background readability against official WCAG accessibility thresholds.',
-    metaTitle: 'Color Converter & WCAG Contrast Checker — SnapKit',
+    metaTitle: 'Color Converter & WCAG Contrast Checker — Skyraor',
     metaDescription:
       'Convert HEX, RGB, and HSL colors instantly and verify WCAG AA/AAA text contrast ratios with live preview.',
     accent: '#be123c',
@@ -230,7 +230,7 @@ export const TOOLS = [
     tagline: 'Loan EMI, investment SIP returns, and GST / tax split in any currency.',
     description:
       'Estimate monthly loan payments, compound SIP growth, or add/remove GST and tax with instant visual breakdowns in USD, INR, EUR, or GBP.',
-    metaTitle: 'Free EMI, SIP & GST Calculator (USD, INR, EUR, GBP) — SnapKit',
+    metaTitle: 'Free EMI, SIP & GST Calculator (USD, INR, EUR, GBP) — Skyraor',
     metaDescription:
       'Calculate loan EMI, mutual fund SIP future value, and inclusive/exclusive GST or tax with CGST/SGST splits in multiple currencies.',
     accent: '#0f766e',
@@ -247,7 +247,7 @@ export const TOOLS = [
       },
       {
         q: 'How is GST split calculated?',
-        a: 'For inclusive or exclusive tax calculations, SnapKit automatically shows an equal 50/50 CGST and SGST split alongside the net base and grand total.',
+        a: 'For inclusive or exclusive tax calculations, Skyraor automatically shows an equal 50/50 CGST and SGST split alongside the net base and grand total.',
       },
     ],
   },
@@ -259,7 +259,7 @@ export const TOOLS = [
     tagline: 'Create clean, watermark-free PDF invoices in USD, INR, EUR or GBP.',
     description:
       'Add line items, taxes, discounts, and payment notes (UPI/bank details) with live preview and instant watermark-free A4 PDF export.',
-    metaTitle: 'Free PDF Invoice Generator (No Watermark) — SnapKit',
+    metaTitle: 'Free PDF Invoice Generator (No Watermark) — Skyraor',
     metaDescription:
       'Create professional PDF invoices right in your browser with line items, tax, discounts, and multi-currency support. Zero sign-ups or watermarks.',
     accent: '#9a3412',
@@ -271,7 +271,7 @@ export const TOOLS = [
     ],
     faqs: [
       {
-        q: 'Does SnapKit add a watermark to my invoice?',
+        q: 'Does Skyraor add a watermark to my invoice?',
         a: 'Never. Every PDF invoice is clean, unbranded, and generated privately inside your browser.',
       },
       {

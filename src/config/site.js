@@ -67,7 +67,7 @@ export function formatMoney(amount, currencyCode = DEFAULT_CURRENCY, decimals = 
 }
 
 export const SITE_CONFIG = {
-  brandName: 'SnapKit',
+  brandName: 'Skyraor',
   tagline: 'Fast, private tools that run right in your browser.',
   domain: 'https://yourdomain.com',
   contactEmail: 'hello@yourdomain.com',

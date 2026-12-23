@@ -99,7 +99,7 @@ const TRANSFORMS = [
 
 export default function TextTools({ onNotify }) {
   const [text, setText] = useState(
-    'Welcome to SnapKit! Paste any draft, caption, or list here to count words, clean spaces, or change case in a single click.'
+    'Welcome to Skyraor! Paste any draft, caption, or list here to count words, clean spaces, or change case in a single click.'
   );
   const [history, setHistory] = useState([]);
 
