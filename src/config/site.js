@@ -69,7 +69,7 @@ export function formatMoney(amount, currencyCode = DEFAULT_CURRENCY, decimals = 
 export const SITE_CONFIG = {
   brandName: 'Skyraor',
   tagline: 'Fast, private tools that run right in your browser.',
-  domain: 'https://yourdomain.com',
+  domain: 'https://skyraor.vercel.app',
   contactEmail: 'hello@yourdomain.com',
 
   /**

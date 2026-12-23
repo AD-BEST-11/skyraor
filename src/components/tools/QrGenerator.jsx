@@ -5,7 +5,7 @@ import { downloadBlob, downloadDataUrl } from '../../utils/format';
 
 export default function QrGenerator({ onNotify }) {
   const [kind, setKind] = useState('url');
-  const [text, setText] = useState('https://skyraor.example.com');
+  const [text, setText] = useState('https://skyraor.vercel.app');
   const [wifiSsid, setWifiSsid] = useState('');
   const [wifiPass, setWifiPass] = useState('');
   const [wifiEnc, setWifiEnc] = useState('WPA');
@@ -23,7 +23,7 @@ export default function QrGenerator({ onNotify }) {
   const canvasRef = useRef(null);
 
   const payload = useMemo(() => {
-    if (kind === 'url') return text.trim() || 'https://skyraor.example.com';
+    if (kind === 'url') return text.trim() || 'https://skyraor.vercel.app';
     if (kind === 'wifi') {
       const ssid = wifiSsid.trim();
       if (!ssid) return 'WIFI:T:WPA;S:MyNetwork;P:password;;';
