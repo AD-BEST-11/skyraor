@@ -280,6 +280,85 @@ export const TOOLS = [
       },
     ],
   },
+  {
+    id: 'resume-builder',
+    name: 'ATS Resume Builder',
+    shortName: 'Resume',
+    category: 'finance',
+    tagline: 'Create a clean, watermark-free ATS resume and export to A4 PDF.',
+    description:
+      'Fill in your summary, experience, education, and skills with live sheet preview — export a crisp, recruiter-friendly PDF resume locally with zero sign-up.',
+    metaTitle: 'Free ATS Resume Builder (PDF Download, No Watermark) — Skyraor',
+    metaDescription:
+      'Build a clean, ATS-friendly resume in minutes and download as a watermark-free A4 PDF privately in your browser.',
+    accent: '#0f766e',
+    popular: true,
+    steps: [
+      'Enter your name, target role, contact info, summary, and skills.',
+      'Add or edit your work experience and education entries.',
+      'Click Download ATS PDF Resume to save a clean, watermark-free PDF.',
+    ],
+    faqs: [
+      {
+        q: 'Is this resume layout ATS-friendly?',
+        a: 'Yes. It uses a single-column clean text structure with standard headings and selectable PDF text so applicant tracking systems parse it reliably.',
+      },
+      {
+        q: 'Are my personal details uploaded anywhere?',
+        a: 'No. Your resume is generated 100% locally in your browser using JavaScript.',
+      },
+    ],
+  },
+  {
+    id: 'age-date-calculator',
+    name: 'Age & Date Calculator',
+    shortName: 'Age & Dates',
+    category: 'finance',
+    tagline: 'Exact age, birthday countdown, working days & date math.',
+    description:
+      'Calculate exact age in years/months/days, count working days between two dates, or add/subtract days, weeks, months, and years instantly.',
+    metaTitle: 'Free Age Calculator, Working Days & Date Difference — Skyraor',
+    metaDescription:
+      'Calculate exact age, days until next birthday, business days between two dates, and add or subtract days from any date.',
+    accent: '#7c2d12',
+    popular: false,
+    steps: [
+      'Choose Age Calculator, Date Difference, or Add / Subtract Days.',
+      'Pick your dates using the calendar inputs.',
+      'Review exact totals, working days, and next birthday countdown instantly.',
+    ],
+    faqs: [
+      {
+        q: 'Does Date Difference count weekdays separately?',
+        a: 'Yes. It displays both total calendar days and the Mon–Fri working days vs Sat–Sun weekend split.',
+      },
+    ],
+  },
+  {
+    id: 'unit-converter',
+    name: 'Unit Converter',
+    shortName: 'Units',
+    category: 'share',
+    tagline: 'Convert length, weight, land area (sq ft, acre, bigha), data & temp.',
+    description:
+      'Instant multi-unit converter for everyday, engineering, property, and file-size measurements — shows all equivalent units at once.',
+    metaTitle: 'Free Unit Converter (Length, Weight, Area, Data & Temp) — Skyraor',
+    metaDescription:
+      'Convert km to miles, kg to lb, sq ft to acre/gaj/bigha, MB to KB, Celsius to Fahrenheit, and more with live conversion tables.',
+    accent: '#1d4ed8',
+    popular: false,
+    steps: [
+      'Pick a category (Length, Weight, Area / Land, Data Size, Speed, or Temperature).',
+      'Type any number and pick From / To units (or click Swap).',
+      'Copy the converted value or check the full equivalents table below.',
+    ],
+    faqs: [
+      {
+        q: 'Does Area / Land include Gaj and Bigha?',
+        a: 'Yes — alongside sq ft, sq m, acre, and hectare, it supports Square Yard (Gaj) and standard Bigha.',
+      },
+    ],
+  },
 ];
 
 export function getToolById(id) {

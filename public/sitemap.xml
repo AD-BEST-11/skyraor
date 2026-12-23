@@ -5,6 +5,9 @@
   <url><loc>https://skyraor.vercel.app/#pdf-tools</loc><priority>0.9</priority></url>
   <url><loc>https://skyraor.vercel.app/#finance-calculators</loc><priority>0.9</priority></url>
   <url><loc>https://skyraor.vercel.app/#invoice-generator</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/#resume-builder</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/#age-date-calculator</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/#unit-converter</loc><priority>0.8</priority></url>
   <url><loc>https://skyraor.vercel.app/#qr-generator</loc><priority>0.9</priority></url>
   <url><loc>https://skyraor.vercel.app/#json-formatter</loc><priority>0.8</priority></url>
   <url><loc>https://skyraor.vercel.app/#text-tools</loc><priority>0.8</priority></url>

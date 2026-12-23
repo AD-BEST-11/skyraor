@@ -9,6 +9,9 @@ import {
   Contrast,
   Calculator,
   Receipt,
+  FileUser,
+  CalendarClock,
+  Ruler,
   Search,
   ArrowRight,
   ArrowLeft,
@@ -36,6 +39,9 @@ import PasswordUuid from './components/tools/PasswordUuid';
 import ColorContrast from './components/tools/ColorContrast';
 import FinanceCalculators from './components/tools/FinanceCalculators';
 import InvoiceGenerator from './components/tools/InvoiceGenerator';
+import ResumeBuilder from './components/tools/ResumeBuilder';
+import AgeDateCalculator from './components/tools/AgeDateCalculator';
+import UnitConverter from './components/tools/UnitConverter';
 
 const TOOL_ICONS = {
   'image-compressor': ImageIcon,
@@ -47,6 +53,9 @@ const TOOL_ICONS = {
   'color-contrast': Contrast,
   'finance-calculators': Calculator,
   'invoice-generator': Receipt,
+  'resume-builder': FileUser,
+  'age-date-calculator': CalendarClock,
+  'unit-converter': Ruler,
 };
 
 const DEFAULT_TITLE = `${SITE_CONFIG.brandName} — Free, Private Browser Tools for Images, PDFs, Invoices & More`;
@@ -184,6 +193,12 @@ export default function App() {
         return <FinanceCalculators currency={currency} onNotify={notify} />;
       case 'invoice-generator':
         return <InvoiceGenerator currency={currency} onNotify={notify} />;
+      case 'resume-builder':
+        return <ResumeBuilder onNotify={notify} />;
+      case 'age-date-calculator':
+        return <AgeDateCalculator onNotify={notify} />;
+      case 'unit-converter':
+        return <UnitConverter onNotify={notify} />;
       case 'qr-generator':
         return <QrGenerator onNotify={notify} />;
       case 'json-formatter':
