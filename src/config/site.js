@@ -80,7 +80,7 @@ export const SITE_CONFIG = {
    */
   monetization: {
     adsEnabled: true,
-    showAdPlaceholders: true, // Set to false once live ad slots are active
+    showAdPlaceholders: false,
     adsenseClient: '', // e.g. 'ca-pub-1234567890123456'
     adSlots: {
       topBanner: '',
@@ -89,11 +89,20 @@ export const SITE_CONFIG = {
     },
     /**
      * Adsterra / Custom Banner Ad Units (works on vercel.app without a custom domain).
-     * Paste key, width, height, and invokeUrl once created in Adsterra.
      */
     customAds: {
-      topBanner: null, // e.g. { key: '...', width: 728, height: 90, invokeUrl: 'https://.../invoke.js' }
-      bottomBanner: null,
+      topBanner: {
+        key: '4662f95947da8fd322ad99ce82c68b93',
+        width: 728,
+        height: 90,
+        invokeUrl: 'https://bauval.org/22/4662f95947da8fd322ad99ce82c68b93',
+      },
+      bottomBanner: {
+        key: '4662f95947da8fd322ad99ce82c68b93',
+        width: 728,
+        height: 90,
+        invokeUrl: 'https://bauval.org/22/4662f95947da8fd322ad99ce82c68b93',
+      },
     },
     sponsorCtaUrl: '#pro',
 
