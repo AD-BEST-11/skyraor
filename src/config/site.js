@@ -70,7 +70,7 @@ export const SITE_CONFIG = {
   brandName: 'Skyraor',
   tagline: 'Fast, private tools that run right in your browser.',
   domain: 'https://skyraor.vercel.app',
-  contactEmail: 'hello@yourdomain.com',
+  contactEmail: 'contact.skyraor@gmail.com',
 
   /**
    * Google AdSense (or compatible display ads).
