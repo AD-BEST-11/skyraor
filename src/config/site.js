@@ -92,18 +92,8 @@ export const SITE_CONFIG = {
      * Adsterra / Custom Banner Ad Units (works on vercel.app without a custom domain).
      */
     customAds: {
-      topBanner: {
-        key: '4662f95947da8fd322ad99ce82c68b93',
-        width: 728,
-        height: 90,
-        invokeUrl: 'https://bauval.org/22/4662f95947da8fd322ad99ce82c68b93',
-      },
-      bottomBanner: {
-        key: '4662f95947da8fd322ad99ce82c68b93',
-        width: 728,
-        height: 90,
-        invokeUrl: 'https://bauval.org/22/4662f95947da8fd322ad99ce82c68b93',
-      },
+      topBanner: null,
+      bottomBanner: null,
     },
     sponsorCtaUrl: '#pro',
 
