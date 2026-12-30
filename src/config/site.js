@@ -82,7 +82,7 @@ export const SITE_CONFIG = {
     proEnabled: false, // Set to true when payment links are ready
     adsEnabled: true,
     showAdPlaceholders: false,
-    adsenseClient: '', // e.g. 'ca-pub-1234567890123456'
+    adsenseClient: 'ca-pub-5555411110814627',
     adSlots: {
       topBanner: '',
       bottomBanner: '',
