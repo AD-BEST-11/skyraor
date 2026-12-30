@@ -79,6 +79,7 @@ export const SITE_CONFIG = {
    * 3. Add the AdSense loader script to index.html.
    */
   monetization: {
+    proEnabled: false, // Set to true when payment links are ready
     adsEnabled: true,
     showAdPlaceholders: false,
     adsenseClient: '', // e.g. 'ca-pub-1234567890123456'

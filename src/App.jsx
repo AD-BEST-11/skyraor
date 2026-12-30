@@ -282,15 +282,17 @@ export default function App() {
             >
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button
-              type="button"
-              id="pro-modal-btn"
-              className={`pro-btn ${isPro ? 'is-active' : ''}`}
-              onClick={() => setProOpen(true)}
-            >
-              {isPro ? <Check size={14} /> : <Sparkles size={14} />}
-              {isPro ? 'Pro Active' : 'Go Pro'}
-            </button>
+            {SITE_CONFIG.monetization.proEnabled && (
+              <button
+                type="button"
+                id="pro-modal-btn"
+                className={`pro-btn ${isPro ? 'is-active' : ''}`}
+                onClick={() => setProOpen(true)}
+              >
+                {isPro ? <Check size={14} /> : <Sparkles size={14} />}
+                {isPro ? 'Pro Active' : 'Go Pro'}
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -401,7 +403,14 @@ export default function App() {
                 onUpgradeClick={() => setProOpen(true)}
               />
 
-              <section className="home-split">
+              <section
+                className="home-split"
+                style={
+                  SITE_CONFIG.monetization.proEnabled
+                    ? undefined
+                    : { gridTemplateColumns: '1fr' }
+                }
+              >
                 <article className="info-panel">
                   <h2>Built to be fast, honest, and easy to bookmark</h2>
                   <p>
@@ -433,40 +442,42 @@ export default function App() {
                   </button>
                 </article>
 
-                <article className="info-panel pro-highlight-panel">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <h2 style={{ margin: 0 }}>{SITE_CONFIG.brandName} Pro</h2>
-                    <span className="popular-tag">Optional</span>
-                  </div>
-                  <p>
-                    Prefer a distraction-free workspace with larger batch exports? Upgrade anytime
-                    while keeping the free tier open for everyone.
-                  </p>
-                  <ul className="feature-list">
-                    <li>
-                      <Check size={16} />
-                      Hides every ad and sponsor slot across all tools.
-                    </li>
-                    <li>
-                      <Check size={16} />
-                      Unlocks up to {SITE_CONFIG.monetization.limits.proBatchImages} images per
-                      compression batch with ZIP export.
-                    </li>
-                    <li>
-                      <Check size={16} />
-                      Local pricing in {CURRENCIES[currency].label} — monthly or yearly.
-                    </li>
-                  </ul>
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-block"
-                    style={{ marginTop: 'auto' }}
-                    onClick={() => setProOpen(true)}
-                  >
-                    <Sparkles size={15} />
-                    {isPro ? 'Manage Pro preview' : 'View Pro pricing'}
-                  </button>
-                </article>
+                {SITE_CONFIG.monetization.proEnabled && (
+                  <article className="info-panel pro-highlight-panel">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                      <h2 style={{ margin: 0 }}>{SITE_CONFIG.brandName} Pro</h2>
+                      <span className="popular-tag">Optional</span>
+                    </div>
+                    <p>
+                      Prefer a distraction-free workspace with larger batch exports? Upgrade anytime
+                      while keeping the free tier open for everyone.
+                    </p>
+                    <ul className="feature-list">
+                      <li>
+                        <Check size={16} />
+                        Hides every ad and sponsor slot across all tools.
+                      </li>
+                      <li>
+                        <Check size={16} />
+                        Unlocks up to {SITE_CONFIG.monetization.limits.proBatchImages} images per
+                        compression batch with ZIP export.
+                      </li>
+                      <li>
+                        <Check size={16} />
+                        Local pricing in {CURRENCIES[currency].label} — monthly or yearly.
+                      </li>
+                    </ul>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-block"
+                      style={{ marginTop: 'auto' }}
+                      onClick={() => setProOpen(true)}
+                    >
+                      <Sparkles size={15} />
+                      {isPro ? 'Manage Pro preview' : 'View Pro pricing'}
+                    </button>
+                  </article>
+                )}
               </section>
             </>
           ) : (
@@ -560,21 +571,25 @@ export default function App() {
             <button type="button" className="footer-link" onClick={() => setInfoPage('contact')}>
               Contact
             </button>
-            <button type="button" className="footer-link" onClick={() => setProOpen(true)}>
-              Pro Pricing
-            </button>
+            {SITE_CONFIG.monetization.proEnabled && (
+              <button type="button" className="footer-link" onClick={() => setProOpen(true)}>
+                Pro Pricing
+              </button>
+            )}
           </div>
         </div>
       </footer>
 
-      <ProModal
-        isOpen={proOpen}
-        isPro={isPro}
-        currency={currency}
-        onCurrencyChange={handleCurrencyChange}
-        onClose={() => setProOpen(false)}
-        onNotify={notify}
-      />
+      {SITE_CONFIG.monetization.proEnabled && (
+        <ProModal
+          isOpen={proOpen}
+          isPro={isPro}
+          currency={currency}
+          onCurrencyChange={handleCurrencyChange}
+          onClose={() => setProOpen(false)}
+          onNotify={notify}
+        />
+      )}
 
       <InfoModal pageKey={infoPage} onClose={() => setInfoPage(null)} />
 

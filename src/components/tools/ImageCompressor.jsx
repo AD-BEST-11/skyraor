@@ -541,7 +541,7 @@ export default function ImageCompressor({ isPro, onUpgradeClick, onNotify }) {
         </>
       )}
 
-      {!isPro && (
+      {SITE_CONFIG.monetization.proEnabled && !isPro && (
         <div
           className="notice"
           style={{ marginTop: 18, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}
