@@ -87,6 +87,14 @@ export const SITE_CONFIG = {
       bottomBanner: '',
       sidebarCard: '',
     },
+    /**
+     * Adsterra / Custom Banner Ad Units (works on vercel.app without a custom domain).
+     * Paste key, width, height, and invokeUrl once created in Adsterra.
+     */
+    customAds: {
+      topBanner: null, // e.g. { key: '...', width: 728, height: 90, invokeUrl: 'https://.../invoke.js' }
+      bottomBanner: null,
+    },
     sponsorCtaUrl: '#pro',
 
     proPricing: {
