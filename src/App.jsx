@@ -573,7 +573,6 @@ export default function App() {
         currency={currency}
         onCurrencyChange={handleCurrencyChange}
         onClose={() => setProOpen(false)}
-        onTogglePro={togglePro}
         onNotify={notify}
       />
 

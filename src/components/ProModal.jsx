@@ -8,7 +8,6 @@ export default function ProModal({
   currency,
   onCurrencyChange,
   onClose,
-  onTogglePro,
   onNotify,
 }) {
   const [billing, setBilling] = useState('yearly');
@@ -29,9 +28,11 @@ export default function ProModal({
       window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
       return;
     }
-    onTogglePro(true);
-    onNotify('Pro preview activated — ads are now hidden and batch limit is 50.');
-    onClose();
+    const subject = encodeURIComponent(
+      `${SITE_CONFIG.brandName} Pro (${billing} - ${activeCurrency.code})`
+    );
+    window.location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${subject}`;
+    onNotify(`Opening email to request Pro access (${SITE_CONFIG.contactEmail}).`);
   };
 
   return (
@@ -123,15 +124,9 @@ export default function ProModal({
               type="button"
               className="btn btn-secondary btn-block"
               style={{ marginTop: 'auto' }}
-              onClick={() => {
-                if (isPro) {
-                  onTogglePro(false);
-                  onNotify('Switched back to Free view (ad slots visible).');
-                }
-                onClose();
-              }}
+              onClick={onClose}
             >
-              {isPro ? 'Switch to Free view' : 'Continue free'}
+              Continue free
             </button>
           </div>
 
@@ -174,7 +169,7 @@ export default function ProModal({
               ) : (
                 <>
                   <Sparkles size={15} />
-                  {isPro ? 'Pro preview is active' : 'Preview Pro mode (free demo)'}
+                  Request Pro Access
                 </>
               )}
             </button>
@@ -190,15 +185,15 @@ export default function ProModal({
               </span>
             ) : (
               <span>
-                <strong>Early access:</strong> Online payments for {activeCurrency.code} are opening
-                soon. Try the free Pro preview above, or email{' '}
+                <strong>Launching soon:</strong> Instant online checkout for {activeCurrency.code}{' '}
+                is being connected. Click <strong>Request Pro Access</strong> or email{' '}
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}?subject=${SITE_CONFIG.brandName}%20Pro`}
                   style={{ color: 'var(--accent)', fontWeight: 600 }}
                 >
                   {SITE_CONFIG.contactEmail}
                 </a>{' '}
-                for questions.
+                for early access.
               </span>
             )}
           </div>
