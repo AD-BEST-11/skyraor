@@ -43,10 +43,16 @@ export default function AdSlot({ slotKey = 'topBanner', isPro, onUpgradeClick })
   return (
     <aside className="ad-slot" aria-label="Sponsor placement">
       <div>
-        <span className="ad-slot-label">Ad / Sponsor Space</span>
+        <span className="ad-slot-label">Sponsor / Partner</span>
         <div className="ad-slot-text">
-          Non-intrusive banner slot ready for Google AdSense or direct sponsors (configured in{' '}
-          <code className="mono">src/config/site.js</code>).
+          Want to feature your product or service to {SITE_CONFIG.brandName} users? Email{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}?subject=Sponsor%20${SITE_CONFIG.brandName}`}
+            style={{ color: 'var(--accent)', fontWeight: 600 }}
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          .
         </div>
       </div>
       <button type="button" className="ad-slot-cta" onClick={onUpgradeClick}>

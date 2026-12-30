@@ -184,8 +184,23 @@ export default function ProModal({
         <div className="notice">
           <Sparkles size={16} style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
-            <strong>Owner setup note:</strong> Add {activeCurrency.code} checkout links inside{' '}
-            <code className="mono">src/config/site.js</code>. {activeCurrency.paymentNote}
+            {checkoutUrl ? (
+              <span>
+                Secure checkout in <strong>{activeCurrency.code}</strong>. Cancel anytime.
+              </span>
+            ) : (
+              <span>
+                <strong>Early access:</strong> Online payments for {activeCurrency.code} are opening
+                soon. Try the free Pro preview above, or email{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}?subject=${SITE_CONFIG.brandName}%20Pro`}
+                  style={{ color: 'var(--accent)', fontWeight: 600 }}
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>{' '}
+                for questions.
+              </span>
+            )}
           </div>
         </div>
       </div>
