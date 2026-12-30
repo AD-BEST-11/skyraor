@@ -105,7 +105,7 @@ export default function ProModal({
             <ul className="feature-list" style={{ margin: 0 }}>
               <li>
                 <Check size={16} />
-                All 12 browser-based tools unlocked
+                All 15 browser-based tools unlocked
               </li>
               <li>
                 <Check size={16} />

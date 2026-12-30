@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://skyraor.vercel.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://skyraor.vercel.app/#image-compressor</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#pdf-tools</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#finance-calculators</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#invoice-generator</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#resume-builder</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#age-date-calculator</loc><priority>0.8</priority></url>
-  <url><loc>https://skyraor.vercel.app/#unit-converter</loc><priority>0.8</priority></url>
-  <url><loc>https://skyraor.vercel.app/#qr-generator</loc><priority>0.9</priority></url>
-  <url><loc>https://skyraor.vercel.app/#json-formatter</loc><priority>0.8</priority></url>
-  <url><loc>https://skyraor.vercel.app/#text-tools</loc><priority>0.8</priority></url>
-  <url><loc>https://skyraor.vercel.app/#password-uuid</loc><priority>0.8</priority></url>
-  <url><loc>https://skyraor.vercel.app/#color-contrast</loc><priority>0.7</priority></url>
+  <url><loc>https://skyraor.vercel.app/image-compressor</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/exam-photo-maker</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/pdf-tools</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/resume-builder</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/invoice-generator</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/finance-calculators</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/cgpa-calculator</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/age-date-calculator</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/typing-speed-test</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/qr-generator</loc><priority>0.9</priority></url>
+  <url><loc>https://skyraor.vercel.app/unit-converter</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/json-formatter</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/text-tools</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/password-uuid</loc><priority>0.8</priority></url>
+  <url><loc>https://skyraor.vercel.app/color-contrast</loc><priority>0.7</priority></url>
 </urlset>

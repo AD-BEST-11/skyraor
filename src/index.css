@@ -1832,3 +1832,65 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Pin Favorites & Share Row */
+.pin-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: all 0.15s var(--ease);
+}
+
+.pin-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pin-btn.pinned {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Typing Speed Test */
+.typing-passage {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.75;
+  cursor: text;
+  user-select: none;
+}
+
+.typing-char {
+  color: var(--text-muted);
+}
+
+.typing-char.correct {
+  color: var(--text);
+}
+
+.typing-char.wrong {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 3px;
+}
+
+.typing-char.current {
+  border-bottom: 2px solid var(--accent);
+  color: var(--text);
+}

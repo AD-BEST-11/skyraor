@@ -359,6 +359,85 @@ export const TOOLS = [
       },
     ],
   },
+  {
+    id: 'exam-photo-maker',
+    name: 'Exam Photo & Date Maker',
+    shortName: 'Exam Photo',
+    category: 'media',
+    tagline: 'Passport photo (3.5×4.5 cm), signature & Date-on-Photo under 20KB/50KB.',
+    description:
+      'Resize photos and signatures for SSC, UPSC, JEE, NEET & portal forms, optionally add a clean Name + Date of Photo (DOP) strip, and export under exact KB limits.',
+    metaTitle: 'Free Exam Photo Resizer & Date on Photo Maker (20KB/50KB) — Skyraor',
+    metaDescription:
+      'Create passport size photos with Name and Date on Photo (DOP) strip and compress signatures to 20KB or 50KB locally in your browser.',
+    accent: '#0f766e',
+    popular: true,
+    steps: [
+      'Upload your photo or signature from your phone or computer.',
+      'Select Passport Photo (3.5×4.5 cm), Signature (4×2 cm), or Square ID.',
+      'Optionally enable Name & Date of Photo strip, pick 20KB or 50KB, and download JPG.',
+    ],
+    faqs: [
+      {
+        q: 'Which exams require Name and Date on Photo?',
+        a: 'Many Indian recruitment and entrance portals (such as SSC, railway, and state exams) ask for a recent photo with the candidate name and date printed at the bottom.',
+      },
+      {
+        q: 'Are my photos uploaded to any server?',
+        a: 'Never. Cropping, text stamping, and KB compression run 100% inside your browser.',
+      },
+    ],
+  },
+  {
+    id: 'cgpa-calculator',
+    name: 'CGPA & Marks Calculator',
+    shortName: 'CGPA',
+    category: 'finance',
+    tagline: 'Convert CGPA to %, calculate weighted SGPA, and marks percentage.',
+    description:
+      'Convert 10-point CGPA to percentage using CBSE (9.5×), 10×, VTU, or Mumbai University formulas, average multiple semester SGPAs, or find marks percentage.',
+    metaTitle: 'Free CGPA to Percentage & SGPA Calculator — Skyraor',
+    metaDescription:
+      'Convert CGPA to percentage (CBSE 9.5x, VTU, Mumbai Univ), calculate weighted overall CGPA from semester SGPAs, and check marks percentage.',
+    accent: '#1d4ed8',
+    popular: false,
+    steps: [
+      'Choose CGPA to Percentage, SGPA to CGPA, or Marks Percentage.',
+      'Enter your grades or marks and pick your board/university formula.',
+      'Copy the clean result with division standing in one click.',
+    ],
+    faqs: [
+      {
+        q: 'Which CGPA multiplier does CBSE use?',
+        a: 'CBSE uses CGPA × 9.5 as the standard indicative percentage conversion formula.',
+      },
+    ],
+  },
+  {
+    id: 'typing-speed-test',
+    name: 'Typing Speed Test (WPM)',
+    shortName: 'Typing Test',
+    category: 'write',
+    tagline: 'Test your WPM & accuracy with 30s/60s/120s timer and personal best.',
+    description:
+      'Measure words per minute (WPM) and typing accuracy with instant character highlighting and saved personal best scores — great for exam & office prep.',
+    metaTitle: 'Free Online Typing Speed Test (WPM & Accuracy) — Skyraor',
+    metaDescription:
+      'Check your typing speed in WPM and accuracy percentage with 30-second, 1-minute, and 2-minute practice tests right in your browser.',
+    accent: '#4d7c0f',
+    popular: false,
+    steps: [
+      'Pick a timer duration (30s, 60s, or 120s).',
+      'Click the typing box and start typing — the timer starts automatically.',
+      'Check your live WPM, accuracy percentage, and saved personal best.',
+    ],
+    faqs: [
+      {
+        q: 'How is WPM calculated?',
+        a: 'Standard net WPM counts every 5 correctly typed characters as 1 word, divided by elapsed minutes.',
+      },
+    ],
+  },
 ];
 
 export function getToolById(id) {

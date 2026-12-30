@@ -12,6 +12,9 @@ import {
   FileUser,
   CalendarClock,
   Ruler,
+  Camera,
+  GraduationCap,
+  Keyboard,
   Search,
   ArrowRight,
   ArrowLeft,
@@ -24,9 +27,13 @@ import {
   Check,
   ChevronDown,
   Lock,
+  Pin,
+  Share2,
+  Link2,
 } from 'lucide-react';
 import { CURRENCIES, DEFAULT_CURRENCY, SITE_CONFIG } from './config/site';
 import { CATEGORIES, TOOLS, getToolById } from './data/tools';
+import { copyToClipboard } from './utils/format';
 import AdSlot from './components/AdSlot';
 import ProModal from './components/ProModal';
 import InfoModal from './components/InfoModal';
@@ -42,9 +49,13 @@ import InvoiceGenerator from './components/tools/InvoiceGenerator';
 import ResumeBuilder from './components/tools/ResumeBuilder';
 import AgeDateCalculator from './components/tools/AgeDateCalculator';
 import UnitConverter from './components/tools/UnitConverter';
+import ExamPhotoMaker from './components/tools/ExamPhotoMaker';
+import CgpaCalculator from './components/tools/CgpaCalculator';
+import TypingSpeedTest from './components/tools/TypingSpeedTest';
 
 const TOOL_ICONS = {
   'image-compressor': ImageIcon,
+  'exam-photo-maker': Camera,
   'pdf-tools': FileText,
   'qr-generator': QrCode,
   'json-formatter': Braces,
@@ -56,19 +67,24 @@ const TOOL_ICONS = {
   'resume-builder': FileUser,
   'age-date-calculator': CalendarClock,
   'unit-converter': Ruler,
+  'cgpa-calculator': GraduationCap,
+  'typing-speed-test': Keyboard,
 };
 
 const DEFAULT_TITLE = `${SITE_CONFIG.brandName} — Free, Private Browser Tools for Images, PDFs, Invoices & More`;
 const DEFAULT_DESC =
-  'Compress images (including exact 20KB/50KB targets), merge PDFs, create watermark-free PDF invoices, calculate EMI/SIP/GST, generate QR codes, and format JSON — 100% private in your browser.';
+  'Compress images (including exact 20KB/50KB exam photos), merge PDFs, create watermark-free PDF invoices & ATS resumes, calculate EMI/SIP/GST/CGPA, test typing WPM, and format JSON — 100% private.';
 
-function readHashToolId() {
-  const hash = window.location.hash.replace(/^#/, '').trim();
-  return getToolById(hash) ? hash : null;
+function readUrlToolId() {
+  const pathSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').trim();
+  if (pathSeg && getToolById(pathSeg)) return pathSeg;
+  const hashSeg = window.location.hash.replace(/^#/, '').trim();
+  if (hashSeg && getToolById(hashSeg)) return hashSeg;
+  return null;
 }
 
 export default function App() {
-  const [activeToolId, setActiveToolId] = useState(readHashToolId);
+  const [activeToolId, setActiveToolId] = useState(readUrlToolId);
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [theme, setTheme] = useState(() => {
@@ -87,13 +103,16 @@ export default function App() {
       return DEFAULT_CURRENCY;
     }
   });
-  const [isPro, setIsPro] = useState(() => {
+  const [pinnedIds, setPinnedIds] = useState(() => {
     try {
-      return localStorage.getItem('skyraor-pro-preview') === 'true';
+      const raw = JSON.parse(localStorage.getItem('skyraor-pinned-tools') || '[]');
+      return Array.isArray(raw) ? raw.filter((id) => Boolean(getToolById(id))) : [];
     } catch {
-      return false;
+      return [];
     }
   });
+
+  const isPro = false;
   const [proOpen, setProOpen] = useState(false);
   const [infoPage, setInfoPage] = useState(null);
   const [toast, setToast] = useState('');
@@ -120,27 +139,43 @@ export default function App() {
     setToast(`Currency switched to ${CURRENCIES[nextCode].label}.`);
   }, []);
 
-  const togglePro = useCallback((nextVal) => {
-    setIsPro(nextVal);
-    try {
-      localStorage.setItem('skyraor-pro-preview', String(nextVal));
-    } catch {
-      // ignore storage failure
-    }
+  const togglePin = useCallback((id, e) => {
+    if (e) e.stopPropagation();
+    setPinnedIds((prev) => {
+      const exists = prev.includes(id);
+      const next = exists ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem('skyraor-pinned-tools', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      setToast(exists ? 'Removed from pinned favorites.' : 'Pinned to favorites.');
+      return next;
+    });
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => setActiveToolId(readHashToolId());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const syncRoute = () => setActiveToolId(readUrlToolId());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
+  // Dynamic SEO title, description, canonical & og:url per tool route
   useEffect(() => {
     document.title = activeTool ? activeTool.metaTitle : DEFAULT_TITLE;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', activeTool ? activeTool.metaDescription : DEFAULT_DESC);
     }
+    const pageUrl = activeTool ? `${SITE_CONFIG.domain}/${activeTool.id}` : `${SITE_CONFIG.domain}/`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', pageUrl);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', pageUrl);
   }, [activeTool]);
 
   const notify = useCallback((msg) => {
@@ -154,15 +189,32 @@ export default function App() {
   }, [toast]);
 
   const openTool = (id) => {
-    if (!id) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      setActiveToolId(null);
-    } else {
-      window.location.hash = id;
-      setActiveToolId(id);
+    const targetPath = id ? `/${id}` : '/';
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
     }
+    setActiveToolId(id || null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const shareCurrentTool = async (viaWhatsApp = false) => {
+    if (!activeTool) return;
+    const url = `${SITE_CONFIG.domain}/${activeTool.id}`;
+    if (viaWhatsApp) {
+      const msg = encodeURIComponent(
+        `Check out this free ${activeTool.name} on ${SITE_CONFIG.brandName} (no sign-up, runs privately in browser): ${url}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    await copyToClipboard(url);
+    notify('Tool link copied — ready to share!');
+  };
+
+  const pinnedTools = useMemo(
+    () => pinnedIds.map((id) => getToolById(id)).filter(Boolean),
+    [pinnedIds]
+  );
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -187,6 +239,8 @@ export default function App() {
             onNotify={notify}
           />
         );
+      case 'exam-photo-maker':
+        return <ExamPhotoMaker onNotify={notify} />;
       case 'pdf-tools':
         return <PdfTools onNotify={notify} />;
       case 'finance-calculators':
@@ -197,8 +251,12 @@ export default function App() {
         return <ResumeBuilder onNotify={notify} />;
       case 'age-date-calculator':
         return <AgeDateCalculator onNotify={notify} />;
+      case 'cgpa-calculator':
+        return <CgpaCalculator onNotify={notify} />;
       case 'unit-converter':
         return <UnitConverter onNotify={notify} />;
+      case 'typing-speed-test':
+        return <TypingSpeedTest onNotify={notify} />;
       case 'qr-generator':
         return <QrGenerator onNotify={notify} />;
       case 'json-formatter':
@@ -241,7 +299,7 @@ export default function App() {
             >
               All tools
             </button>
-            {['image-compressor', 'pdf-tools', 'finance-calculators', 'invoice-generator'].map(
+            {['exam-photo-maker', 'pdf-tools', 'resume-builder', 'finance-calculators'].map(
               (id) => {
                 const t = getToolById(id);
                 if (!t) return null;
@@ -304,8 +362,8 @@ export default function App() {
               <section className="hero">
                 <h1>Everyday file &amp; web tools that never leave your browser.</h1>
                 <p className="hero-sub">
-                  Compress images to exact KB sizes, merge PDFs, build PDF invoices, calculate EMI,
-                  SIP &amp; GST, create QR codes, and format JSON — free, instant, and 100% private.
+                  Resize exam photos to 20KB/50KB, merge PDFs, build ATS resumes &amp; PDF invoices,
+                  calculate EMI/SIP/CGPA, test typing WPM, and format JSON — 100% free &amp; private.
                 </p>
                 <div className="trust-row">
                   <span className="trust-item">
@@ -319,6 +377,29 @@ export default function App() {
                   </span>
                 </div>
               </section>
+
+              {pinnedTools.length > 0 && (
+                <section aria-label="Pinned favorite tools" style={{ marginBottom: 20 }}>
+                  <div className="field-label" style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Pin size={13} /> Pinned favorites
+                  </div>
+                  <div className="tool-rail" style={{ marginBottom: 0 }}>
+                    {pinnedTools.map((tool) => {
+                      const Icon = TOOL_ICONS[tool.id] || Braces;
+                      return (
+                        <button
+                          key={tool.id}
+                          type="button"
+                          className="rail-pill"
+                          onClick={() => openTool(tool.id)}
+                        >
+                          <Icon size={14} /> {tool.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
 
               <section aria-label="Tool catalog">
                 <div className="catalog-controls">
@@ -343,7 +424,7 @@ export default function App() {
                       id="tool-search"
                       type="search"
                       className="search-input"
-                      placeholder="Search tools (e.g. 50KB, EMI, PDF)…"
+                      placeholder="Search 15 tools (e.g. 50KB, CGPA, WPM)…"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                     />
@@ -370,27 +451,46 @@ export default function App() {
                   <div className="tools-grid">
                     {filteredTools.map((tool) => {
                       const Icon = TOOL_ICONS[tool.id] || Braces;
+                      const isPinned = pinnedIds.includes(tool.id);
                       return (
-                        <button
+                        <div
                           key={tool.id}
                           id={`card-${tool.id}`}
-                          type="button"
+                          role="button"
+                          tabIndex={0}
                           className="tool-card"
-                          style={{ '--tool-accent': tool.accent }}
+                          style={{ '--tool-accent': tool.accent, cursor: 'pointer' }}
                           onClick={() => openTool(tool.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openTool(tool.id);
+                            }
+                          }}
                         >
                           <div className="tool-card-top">
                             <span className="tool-icon">
                               <Icon size={20} />
                             </span>
-                            {tool.popular && <span className="popular-tag">Popular</span>}
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                              {tool.popular && <span className="popular-tag">Popular</span>}
+                              <button
+                                type="button"
+                                className={`pin-btn ${isPinned ? 'pinned' : ''}`}
+                                aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                                title={isPinned ? 'Unpin favorite' : 'Pin to favorites'}
+                                onClick={(e) => togglePin(tool.id, e)}
+                              >
+                                <Pin size={13} />
+                              </button>
+                            </div>
                           </div>
                           <h2>{tool.name}</h2>
                           <p>{tool.tagline}</p>
                           <span className="tool-card-cta">
                             Open tool <ArrowRight size={15} />
                           </span>
-                        </button>
+                        </div>
                       );
                     })}
                   </div>
@@ -421,24 +521,24 @@ export default function App() {
                   <ul className="feature-list">
                     <li>
                       <Check size={16} />
-                      Exact 20KB / 50KB image mode for exams, forms, and portals.
+                      Exact 20KB / 50KB image &amp; exam photo mode with Name + Date strip.
                     </li>
                     <li>
                       <Check size={16} />
-                      Watermark-free PDFs, invoices, and print-ready vector QR codes.
+                      Watermark-free PDFs, ATS resumes, invoices, and print-ready vector QR codes.
                     </li>
                     <li>
                       <Check size={16} />
-                      Switch currency between USD ($), INR (₹), EUR (€), and GBP (£) anytime.
+                      Pin your favorite tools above and switch currency (USD, INR, EUR, GBP) anytime.
                     </li>
                   </ul>
                   <button
                     type="button"
                     className="btn btn-secondary"
                     style={{ marginTop: 'auto', alignSelf: 'flex-start' }}
-                    onClick={() => openTool('image-compressor')}
+                    onClick={() => openTool('exam-photo-maker')}
                   >
-                    Try Image Compressor <ArrowRight size={15} />
+                    Try Exam Photo Maker <ArrowRight size={15} />
                   </button>
                 </article>
 
@@ -474,7 +574,7 @@ export default function App() {
                       onClick={() => setProOpen(true)}
                     >
                       <Sparkles size={15} />
-                      {isPro ? 'Manage Pro preview' : 'View Pro pricing'}
+                      View Pro pricing
                     </button>
                   </article>
                 )}
@@ -507,9 +607,32 @@ export default function App() {
                     <h1>{activeTool.name}</h1>
                     <p>{activeTool.description}</p>
                   </div>
-                  <span className="local-badge">
-                    <Lock size={13} /> Runs 100% locally
-                  </span>
+                  <div className="share-row">
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${pinnedIds.includes(activeTool.id) ? 'btn-primary' : 'btn-secondary'}`}
+                      onClick={() => togglePin(activeTool.id)}
+                    >
+                      <Pin size={14} /> {pinnedIds.includes(activeTool.id) ? 'Pinned' : 'Pin'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => shareCurrentTool(false)}
+                    >
+                      <Link2 size={14} /> Copy link
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => shareCurrentTool(true)}
+                    >
+                      <Share2 size={14} /> WhatsApp
+                    </button>
+                    <span className="local-badge">
+                      <Lock size={13} /> 100% local
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -559,7 +682,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div>
-            <strong>{SITE_CONFIG.brandName}</strong> · Free, privacy-first browser utilities.
+            <strong>{SITE_CONFIG.brandName}</strong> · 15 free, privacy-first browser utilities.
           </div>
           <div className="footer-links">
             <button type="button" className="footer-link" onClick={() => setInfoPage('privacy')}>

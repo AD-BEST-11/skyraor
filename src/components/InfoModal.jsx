@@ -5,7 +5,7 @@ const PAGES = {
   privacy: {
     title: 'Privacy Policy',
     body: [
-      `${SITE_CONFIG.brandName} is built with a local-first architecture. Files and data you enter into any of our 12 tools — including the Image Compressor, PDF Tools, Invoice Generator, Resume Builder, Calculators, QR Generator, JSON Formatter, Text Tools, Password Generator, and Color Checker — are processed directly inside your browser using JavaScript.`,
+      `${SITE_CONFIG.brandName} is built with a local-first architecture. Files and data you enter into any of our 15 tools — including the Image Compressor, Exam Photo Maker, PDF Tools, Invoice Generator, Resume Builder, Calculators, Typing Test, QR Generator, JSON Formatter, Text Tools, Password Generator, and Color Checker — are processed directly inside your browser using JavaScript.`,
       'We do not upload, store, inspect, or sell your documents, photos, resumes, invoices, passwords, or text inputs on any server.',
       'Local storage is used strictly on your device to remember simple preferences such as theme, selected currency, and Pro preview state. If display advertising (such as Google AdSense) is enabled, third-party ad networks may use cookies in accordance with their respective privacy policies.',
     ],
